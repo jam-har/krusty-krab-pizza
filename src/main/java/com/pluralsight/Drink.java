@@ -1,0 +1,18 @@
+package com.pluralsight;
+
+import java.math.BigDecimal;
+
+public class Drink implements Product{
+    private String flavor;
+    private int size;
+
+    @Override
+    public BigDecimal getPrice() {
+        return null;
+    }
+
+    @Override
+    public String getDescription() {
+        return "Drink: " + flavor + " $" + getPrice();
+    }
+}
