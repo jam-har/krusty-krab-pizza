@@ -7,12 +7,12 @@ public class Drink implements Product{
     private int size;
 
     @Override
-    public BigDecimal getPrice() {
+    public BigDecimal getPrice(int size) {
         return null;
     }
 
     @Override
     public String getDescription() {
-        return "Drink: " + flavor + " $" + getPrice();
+        return "Drink: " + flavor + " $" + getPrice(size);
     }
 }

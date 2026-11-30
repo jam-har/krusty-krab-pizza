@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 public interface Product {
 
-    BigDecimal getPrice();
+    BigDecimal getPrice(int size);
+
     String getDescription();
 }
