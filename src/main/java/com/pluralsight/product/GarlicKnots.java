@@ -1,8 +1,8 @@
-package com.pluralsight;
+package com.pluralsight.product;
 
 import java.math.BigDecimal;
 
-public class GarlicKnots implements Product{
+public class GarlicKnots implements Product {
 
     @Override
     public BigDecimal getPrice(int size) {

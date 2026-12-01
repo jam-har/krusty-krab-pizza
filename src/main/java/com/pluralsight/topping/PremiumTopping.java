@@ -1,8 +1,8 @@
-package com.pluralsight;
+package com.pluralsight.topping;
 
 import java.math.BigDecimal;
 
-public abstract class PremiumTopping extends Topping{
+public abstract class PremiumTopping extends Topping {
     private boolean isExtra;
 
     public PremiumTopping(String name, boolean isExtra) {

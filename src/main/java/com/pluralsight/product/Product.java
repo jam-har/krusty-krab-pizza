@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.product;
 
 import java.math.BigDecimal;
 

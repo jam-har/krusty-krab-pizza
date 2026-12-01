@@ -1,9 +1,9 @@
-package com.pluralsight;
+package com.pluralsight.product;
 
 import java.math.BigDecimal;
 import java.util.List;
 
-public class Pizza implements Product{
+public class Pizza implements Product {
     private List toppings;
     private List crust;
     private boolean stuffedCrust;

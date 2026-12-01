@@ -1,4 +1,6 @@
-package com.pluralsight;
+package com.pluralsight.user;
+
+import com.pluralsight.topping.Topping;
 
 import java.util.Scanner;
 

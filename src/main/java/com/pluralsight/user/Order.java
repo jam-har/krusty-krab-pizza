@@ -1,4 +1,6 @@
-package com.pluralsight;
+package com.pluralsight.user;
+
+import com.pluralsight.product.Product;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
