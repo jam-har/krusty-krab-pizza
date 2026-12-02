@@ -70,12 +70,12 @@ public class UserInterface {
     public int chooseSize() {
         int size = 0;
         while(true) {
-            System.out.println("Choose your size: enter S for small, M for Medium, or L for Large");
+            System.out.println("Choose your size: enter s for small(8\"), M for Medium(12\"), or L for Large(16\")");
             String userChoice = scanner.nextLine();
             switch(userChoice.toLowerCase()) {
-                case "s" -> size = 1;
-                case "m" -> size = 2;
-                case "l" -> size = 3;
+                case "s" -> size = 8;
+                case "m" -> size = 12;
+                case "l" -> size = 16;
                 default -> {
                     System.out.println("Please enter a valid size");
                     continue;
