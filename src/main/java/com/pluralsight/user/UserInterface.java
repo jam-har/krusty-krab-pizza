@@ -1,6 +1,7 @@
 package com.pluralsight.user;
 
 import com.pluralsight.product.*;
+import com.pluralsight.topping.Meat;
 import com.pluralsight.topping.RegularTopping;
 import com.pluralsight.topping.Sauce;
 import com.pluralsight.topping.Topping;
@@ -70,6 +71,29 @@ public class UserInterface {
             }
          return crust;
         }
+    }
+    public List<Meat> chooseMeat() {
+        HashMap<Integer, String> options = new HashMap<>();
+        options.put(1, "Pepperoni");
+        options.put(2, "Sausage");
+        options.put(3, "Ham");
+        options.put(4, "Bacon");
+        options.put(5, "Chicken");
+        options.put(6, "Meatball");
+        StringBuilder sb = new StringBuilder("Choose as many meat options as you'd like from the list below. Use the corresponding numbers with spaces in between\n");
+        for (Map.Entry<Integer, String> entry: options.entrySet()) {
+            sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
+        }
+        String userChoice = scanner.nextLine().trim();
+        List<Integer> choices = List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
+        ArrayList<Meat> meat = new ArrayList<>();
+        for (Integer choice : choices) {
+            if (options.containsKey(choice)) {
+                boolean isExtra = chooseExtra();
+                meat.add(new Meat(options.get(choice), isExtra));
+            }
+        }
+        return meat;
     }
     public boolean chooseStuffedCrust() {
         boolean stuffedCrust = false;
