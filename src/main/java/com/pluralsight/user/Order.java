@@ -9,8 +9,8 @@ import java.util.List;
 public class Order {
     private List<Product> products = new ArrayList<>();
 
-    public Product addProduct () {
-        return null;
+    public void addProduct (Product product) {
+        products.add(product);
     }
     public BigDecimal getTotalCost () {
         return null;

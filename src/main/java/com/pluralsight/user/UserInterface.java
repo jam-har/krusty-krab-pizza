@@ -23,10 +23,12 @@ public class UserInterface {
         String flavor = chooseFlavor();
         int size = chooseSize();
         Drink drink = new Drink(flavor, size);
+        order.addProduct(drink);
     }
     public void addGarlicKnots() {
         System.out.println("One order of garlic knots added!");
         GarlicKnots garlicKnots = new GarlicKnots();
+        order.addProduct(garlicKnots);
     }
     public void checkout() {}
     public void cancel() {}
