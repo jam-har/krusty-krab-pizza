@@ -7,7 +7,7 @@ import java.util.Locale;
 import java.util.Scanner;
 
 public class UserInterface {
-    private Order order;
+    private Order order = newOrder();
     private Scanner scanner = new Scanner(System.in);
 
 
@@ -54,7 +54,7 @@ public class UserInterface {
         boolean stuffedCrust = false;
         while (true) {
             System.out.println("Would you like stuffed crust (no additional charge)? Enter Y for yes or N for no");
-            String userChoice = scanner.nextLine();
+            String userChoice = scanner.nextLine().trim();
             switch(userChoice.toLowerCase()) {//can I use ternary
                 case "y":System.out.println("Great choice, stuffed crust added!");
                     stuffedCrust = true;
@@ -77,7 +77,7 @@ public class UserInterface {
         System.out.println("Extra?");
         while(true){
             System.out.println("Select Y for yes or N for no");
-            String userChoice = scanner.nextLine();
+            String userChoice = scanner.nextLine().trim();
             switch (userChoice.toLowerCase()) {
                 case "y" -> isExtra = true;
                 case "n" -> isExtra = false;
@@ -98,7 +98,7 @@ public class UserInterface {
         int size = 0;
         while(true) {
             System.out.println("Choose your size: enter s for small(8\"), M for Medium(12\"), or L for Large(16\")");
-            String userChoice = scanner.nextLine();
+            String userChoice = scanner.nextLine().trim();
             switch(userChoice.toLowerCase()) {
                 case "s" -> size = 8;
                 case "m" -> size = 12;
