@@ -10,6 +10,21 @@ public class UserInterface {
     private Order order = newOrder();
     private Scanner scanner = new Scanner(System.in);
 
+    public void homeScreen() {
+        System.out.println("Big News! Kru$ty Krab Pizza is now available for online ordering (pickup only, delivery is still a work in progress)");
+        System.out.println("Navigate our platform and spend your money by choosing an option below (numbers only)");
+        while (true) {
+            System.out.println("1. New Order \n 0.Exit (enter 0 at any time while navigating to leave");
+            int userChoice = scanner.nextInt();
+            scanner.nextLine();
+            switch (userChoice) {
+                case 1 -> newOrder();
+                case 0 -> exit();
+                default -> System.out.println("Sorry that is not a valid entry. Please try again.");
+            }
+        }
+    }
+
 
     public Order newOrder() {
         return null;
@@ -92,7 +107,13 @@ public class UserInterface {
         }
     }
 
-    public Topping chooseToppings() {
+    public Topping chooseToppings() {// is there a way to make hashmap or list then using the numbers, iterate to move corresponding topping to selected choice
+        System.out.println("Choose as many topping as you'd like from the list below. Use the corresponding numbers separated by commas");
+        System.out.println("1. Onions \n 2. Mushrooms \n 3. Bell Peppers \n 4. Olives \n 5. Tomatoes \n 6. Spinach \n 7. Basil \n 8. Pineapple \n 10. [Imitation] Anchovies");
+        String userChoice = scanner.nextLine().trim();
+        String[] choices = userChoice.split(",");
+
+
         return null;
     }
 
