@@ -30,7 +30,7 @@ public class UserInterface {
         while (true) {
             System.out.println("Would you like stuffed crust (no additional charge)? Enter Y for yes or N for no");
             String userChoice = scanner.nextLine();
-            switch(userChoice.toLowerCase()) {
+            switch(userChoice.toLowerCase()) {//can I use ternary
                 case "y":System.out.println("Great choice, stuffed crust added!");
                     stuffedCrust = true;
                     break;
@@ -73,6 +73,23 @@ public class UserInterface {
 
     }
     public String chooseFlavor() {
-        return "";
+        String flavor = "";
+        System.out.println("Drinks \n 1. Cola \n 2. Lemonade \n 3. Iced Tea \n 4. Water ");
+        while(true) {
+            System.out.println("Select your drink by entering the corresponding number.");
+            int userChoice = scanner.nextInt();
+            scanner.nextLine();
+            switch (userChoice){
+                case 1 -> flavor = "Cola";
+                case 2 -> flavor = "Lemonade";
+                case 3 -> flavor = "Iced Tea";
+                case 4 -> flavor = "Water";
+                default -> {
+                    System.out.println("Please select a drink from the list");
+                    continue;
+                }
+            }
+            return flavor;
+        }
     }
 }
