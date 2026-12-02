@@ -1,5 +1,6 @@
 package com.pluralsight.user;
 
+import com.pluralsight.product.*;
 import com.pluralsight.topping.Topping;
 
 import java.util.Locale;
@@ -18,8 +19,15 @@ public class UserInterface {
         System.exit(0);
     }
     public void addPizza() {}
-    public void addDrink() {}
-    public void addGarlicKnots() {}
+    public void addDrink() {
+        String flavor = chooseFlavor();
+        int size = chooseSize();
+        Drink drink = new Drink(flavor, size);
+    }
+    public void addGarlicKnots() {
+        System.out.println("One order of garlic knots added!");
+        GarlicKnots garlicKnots = new GarlicKnots();
+    }
     public void checkout() {}
     public void cancel() {}
     public String chooseCrust() {
