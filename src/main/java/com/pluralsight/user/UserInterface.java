@@ -2,6 +2,7 @@ package com.pluralsight.user;
 
 import com.pluralsight.product.*;
 import com.pluralsight.topping.RegularTopping;
+import com.pluralsight.topping.Sauce;
 import com.pluralsight.topping.Topping;
 
 import java.util.*;
@@ -110,9 +111,7 @@ public class UserInterface {
         }
     }
 
-    public ArrayList<RegularTopping> chooseToppings() {// is there a way to make hashmap or list then using the numbers, iterate to move corresponding topping to selected choice
-        System.out.println("Choose as many topping as you'd like from the list below. Use the corresponding numbers separated by commas");
-        System.out.println("1. Onions \n 2. Mushrooms \n 3. Bell Peppers \n 4. Olives \n 5. Tomatoes \n 6. Spinach \n 7. Basil \n 8. Pineapple \n 9. [Imitation] Anchovies");
+    public ArrayList<RegularTopping> chooseRegularToppings() {// is there a way to make hashmap or list then using the numbers, iterate to move corresponding topping to selected choice
         HashMap<Integer, String> options = new HashMap<>();
         options.put(1, "Onions");
         options.put(2, "Mushrooms");
@@ -122,27 +121,42 @@ public class UserInterface {
         options.put(6, "Spinach");
         options.put(7, "Basil");
         options.put(8, "Pineapple");
-        options.put(9, "Anchovies");
+        options.put(9, "[Imitation] Anchovies");
+        StringBuilder sb = new StringBuilder("Choose as many toppings as you'd like from the list below. Use the corresponding numbers with spaces in between\n");
+        for (Map.Entry<Integer, String> entry: options.entrySet()) {
+            sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
+        }
         String userChoice = scanner.nextLine().trim();
-        List<Integer> choices = List.of(Integer.parseInt(Arrays.toString(userChoice.split(","))));
-        ArrayList<RegularTopping> toppings  = new ArrayList<>();
+        List<Integer> choices = List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
+        ArrayList<RegularTopping> toppings = new ArrayList<>();
         for (Integer choice : choices) {
-            if (options.containsKey(choice)){
+            if (options.containsKey(choice)) {
                 toppings.add(new RegularTopping(options.get(choice)));
             }
-            return toppings;
         }
-
-/*
+        return toppings;
+    }
+    public ArrayList<Sauce> chooseSauces() {// is there a way to make hashmap or list then using the numbers, iterate to move corresponding topping to selected choice
+        HashMap<Integer, String> options = new HashMap<>();
+        options.put(1, "Marinara");
+        options.put(2, "Alfredo");
+        options.put(3, "Pesto");
+        options.put(4, "BBQ");
+        options.put(5, "Buffalo");
+        options.put(6, "Olive Oil");
+        StringBuilder sb = new StringBuilder("Choose as many sauces as you'd like from the list below. Use the corresponding numbers with space in between\n");
+        for (Map.Entry<Integer, String> entry: options.entrySet()) {
+            sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
+        }
         String userChoice = scanner.nextLine().trim();
-        List<String> choices = List.of(userChoice.split(","));
-        ArrayList<Topping> toppings  = Stream.of(choices).filter(choice -> choice != null).toList();
-*/
-
-
-
-
-        return null;
+        List<Integer> choices = List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
+        ArrayList<Sauce> sauces = new ArrayList<>();
+        for (Integer choice : choices) {
+            if (options.containsKey(choice)) {
+                sauces.add(new Sauce(options.get(choice)));
+            }
+        }
+        return sauces;
     }
 
     public int chooseSize() {
