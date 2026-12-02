@@ -6,9 +6,20 @@ public class Drink implements Product {
     private String flavor;
     private int size;
 
+    public Drink(String flavor, int size) {
+        this.flavor = flavor;
+        this.size = size;
+    }
+
     @Override
     public BigDecimal getPrice(int size) {
-        return null;
+        BigDecimal price = null;
+        switch(size) {
+            case 1 -> price = new BigDecimal("2.00");
+            case 2 -> price = new BigDecimal( "2.50");
+            case 3 -> price = new BigDecimal("3.00");
+        }
+        return price;
     }
 
     @Override
