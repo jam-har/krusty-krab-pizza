@@ -1,10 +1,13 @@
 package com.pluralsight.user;
 
 import com.pluralsight.product.*;
+import com.pluralsight.topping.RegularTopping;
 import com.pluralsight.topping.Topping;
 
-import java.util.Locale;
-import java.util.Scanner;
+import java.util.*;
+import java.util.stream.Stream;
+
+import static java.util.Locale.filter;
 
 public class UserInterface {
     private Order order = newOrder();
@@ -107,11 +110,36 @@ public class UserInterface {
         }
     }
 
-    public Topping chooseToppings() {// is there a way to make hashmap or list then using the numbers, iterate to move corresponding topping to selected choice
+    public ArrayList<RegularTopping> chooseToppings() {// is there a way to make hashmap or list then using the numbers, iterate to move corresponding topping to selected choice
         System.out.println("Choose as many topping as you'd like from the list below. Use the corresponding numbers separated by commas");
-        System.out.println("1. Onions \n 2. Mushrooms \n 3. Bell Peppers \n 4. Olives \n 5. Tomatoes \n 6. Spinach \n 7. Basil \n 8. Pineapple \n 10. [Imitation] Anchovies");
+        System.out.println("1. Onions \n 2. Mushrooms \n 3. Bell Peppers \n 4. Olives \n 5. Tomatoes \n 6. Spinach \n 7. Basil \n 8. Pineapple \n 9. [Imitation] Anchovies");
+        HashMap<Integer, String> options = new HashMap<>();
+        options.put(1, "Onions");
+        options.put(2, "Mushrooms");
+        options.put(3, "Bell Peppers");
+        options.put(4, "Olives");
+        options.put(5, "Tomatoes");
+        options.put(6, "Spinach");
+        options.put(7, "Basil");
+        options.put(8, "Pineapple");
+        options.put(9, "Anchovies");
         String userChoice = scanner.nextLine().trim();
-        String[] choices = userChoice.split(",");
+        List<Integer> choices = List.of(Integer.parseInt(Arrays.toString(userChoice.split(","))));
+        ArrayList<RegularTopping> toppings  = new ArrayList<>();
+        for (Integer choice : choices) {
+            if (options.containsKey(choice)){
+                toppings.add(new RegularTopping(options.get(choice)));
+            }
+            return toppings;
+        }
+
+/*
+        String userChoice = scanner.nextLine().trim();
+        List<String> choices = List.of(userChoice.split(","));
+        ArrayList<Topping> toppings  = Stream.of(choices).filter(choice -> choice != null).toList();
+*/
+
+
 
 
         return null;
