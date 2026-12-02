@@ -23,7 +23,24 @@ public class UserInterface {
     public void checkout() {}
     public void cancel() {}
     public String chooseCrust() {
-        return "";
+        String crust = "";
+        while(true) {
+            System.out.println("Select a crust by entering the corresponding number");
+            System.out.println("1. Thin \n 2. Regular \n 3. Thick \n 4. Cauliflower");
+            int userChoice = scanner.nextInt();
+            scanner.nextLine();
+            switch (userChoice){
+                case 1 -> crust = "Thin";
+                case 2 -> crust = "Regular";
+                case 3 -> crust = "Thick";
+                case 4 -> crust = "Cauliflower";
+                default -> {
+                    System.out.println("Please select a crust from the list");
+                    continue;
+                }
+            }
+         return crust;
+        }
     }
     public boolean chooseStuffedCrust() {
         boolean stuffedCrust = false;
@@ -49,7 +66,7 @@ public class UserInterface {
     }
     public boolean chooseExtra() {
         boolean isExtra = false;
-        System.out.println("You can never have too much; care for extra (additional cost applies)?");
+        System.out.println("Extra?");
         while(true){
             System.out.println("Select Y for yes or N for no");
             String userChoice = scanner.nextLine();
@@ -64,9 +81,11 @@ public class UserInterface {
             return isExtra;
         }
     }
+
     public Topping chooseToppings() {
         return null;
     }
+
     public int chooseSize() {
         int size = 0;
         while(true) {
@@ -82,10 +101,9 @@ public class UserInterface {
                 }
             }
             return size;
-
         }
-
     }
+
     public String chooseFlavor() {
         String flavor = "";
         System.out.println("Drinks \n 1. Cola \n 2. Lemonade \n 3. Iced Tea \n 4. Water ");
