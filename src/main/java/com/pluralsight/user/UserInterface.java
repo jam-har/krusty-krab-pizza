@@ -9,10 +9,14 @@ public class UserInterface {
     private Order order;
     private Scanner scanner = new Scanner(System.in);
 
+
     public Order newOrder() {
         return null;
     }
-    public void exit() {}
+    public void exit() {
+        System.out.println("Thank you for shopping with us!");
+        System.exit(0);
+    }
     public void addPizza() {}
     public void addDrink() {}
     public void addGarlicKnots() {}
@@ -23,9 +27,9 @@ public class UserInterface {
     }
     public boolean chooseStuffedCrust() {
         boolean stuffedCrust = false;
-        System.out.println("Would you like stuffed crust (no additional charge)? Enter Y for yes or N for no");
-        String userChoice = scanner.nextLine();
         while (true) {
+            System.out.println("Would you like stuffed crust (no additional charge)? Enter Y for yes or N for no");
+            String userChoice = scanner.nextLine();
             switch(userChoice.toLowerCase()) {
                 case "y":System.out.println("Great choice, stuffed crust added!");
                     stuffedCrust = true;
@@ -34,6 +38,7 @@ public class UserInterface {
                     stuffedCrust = false;
                     break;
                 default: System.out.println("Please enter Y or N");
+                continue;
             }
             return stuffedCrust;
         }
@@ -49,7 +54,23 @@ public class UserInterface {
         return null;
     }
     public int chooseSize() {
-        return 0;
+        int size = 0;
+        while(true) {
+            System.out.println("Choose your size: enter S for small, M for Medium, or L for Large");
+            String userChoice = scanner.nextLine();
+            switch(userChoice.toLowerCase()) {
+                case "s" -> size = 1;
+                case "m" -> size = 2;
+                case "l" -> size = 3;
+                default -> {
+                    System.out.println("Please enter a valid size");
+                    continue;
+                }
+            }
+            return size;
+
+        }
+
     }
     public String chooseFlavor() {
         return "";
