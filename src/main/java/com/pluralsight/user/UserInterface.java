@@ -48,7 +48,21 @@ public class UserInterface {
         return "";
     }
     public boolean chooseExtra() {
-        return false;
+        boolean isExtra = false;
+        System.out.println("You can never have too much; care for extra (additional cost applies)?");
+        while(true){
+            System.out.println("Select Y for yes or N for no");
+            String userChoice = scanner.nextLine();
+            switch (userChoice.toLowerCase()) {
+                case "y" -> isExtra = true;
+                case "n" -> isExtra = false;
+                default -> {
+                    System.out.println("Please enter a valid response.");
+                    continue;
+                }
+            }
+            return isExtra;
+        }
     }
     public Topping chooseToppings() {
         return null;
