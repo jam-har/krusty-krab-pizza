@@ -1,30 +1,44 @@
 package com.pluralsight.product;
 
+import com.pluralsight.topping.Meat;
+import com.pluralsight.topping.Topping;
+
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Pizza implements Product {
-    private List toppings;
-    private List crust;
+    private List<Topping> toppings = new ArrayList<>();
+    private String crust;
     private boolean stuffedCrust;
     private int size;
 
-    public Pizza(List toppings, List crust, boolean stuffedCrust, int size) {
+    public Pizza(List<Topping> toppings, String crust, boolean stuffedCrust, int size) {
         this.toppings = toppings;
         this.crust = crust;
         this.stuffedCrust = stuffedCrust;
         this.size = size;
     }
 
-    public void addTopping() {};
+    public void addTopping(Topping topping) {
+        toppings.add(topping);
+    };
 
     @Override
     public BigDecimal getPrice(int size) {
-        return null;
+        BigDecimal price = null;
+        switch (size) {
+            case 8 -> price = new BigDecimal("8.50");
+            case 12 -> price = new BigDecimal("12.00");
+            case 16 -> price = new BigDecimal("16.50");
+            default -> System.out.println("Pricing error");
+        }
+        return price;
     }
+
 
     @Override
     public String getDescription() {
-        return size + " Pizza: " + crust + " $" + getPrice(size);
+        return size + " Pizza: " + crust + "Stuffed crust: " + stuffedCrust + toppings + " $" + getPrice(size);
     }
 }
