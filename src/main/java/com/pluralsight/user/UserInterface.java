@@ -69,7 +69,7 @@ public class UserInterface {
          return crust;
         }
     }
-    public List<Meat> chooseMeat() {
+    public List<Meat> chooseMeats() {
             HashMap<Integer, String> options = new HashMap<>();
             options.put(1, "Pepperoni");
             options.put(2, "Sausage");
@@ -83,14 +83,14 @@ public class UserInterface {
             }
             String userChoice = scanner.nextLine().trim();
             List<Integer> choices = List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
-            ArrayList<Meat> meat = new ArrayList<>();
+            ArrayList<Meat> meats = new ArrayList<>();
             for (Integer choice : choices) {
                 if (options.containsKey(choice)) {
                     boolean isExtra = chooseExtra();
-                    meat.add(new Meat(options.get(choice), isExtra));
+                    meats.add(new Meat(options.get(choice), isExtra));
                 }
             }
-            return meat;
+            return meats;
     }
     public List<Cheese> chooseCheeses() {
         HashMap<Integer, String> options = new HashMap<>();
@@ -133,10 +133,7 @@ public class UserInterface {
             return stuffedCrust;
         }
     }
-    public String chooseToppingName() {
-        System.out.println();
-        return "";
-    }
+
     public boolean chooseExtra() {
         boolean isExtra = false;
         System.out.println("Extra?");
