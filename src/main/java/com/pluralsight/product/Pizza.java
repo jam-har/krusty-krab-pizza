@@ -24,6 +24,10 @@ public class Pizza implements Product {
         toppings.add(topping);
     };
 
+    public void setStuffedCrust(boolean stuffedCrust) {
+        this.stuffedCrust = stuffedCrust;
+    }
+
     @Override
     public BigDecimal getPrice(int size) {
         BigDecimal price = null;
