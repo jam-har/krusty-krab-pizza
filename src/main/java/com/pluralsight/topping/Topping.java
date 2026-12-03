@@ -9,7 +9,6 @@ public abstract class Topping {
         this.name = name;
     }
 
-    public BigDecimal getPrice(int size) {
-        return null;
-    }
+    public abstract BigDecimal getPrice();
+
 }
