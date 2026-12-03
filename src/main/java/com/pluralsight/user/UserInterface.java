@@ -35,7 +35,24 @@ public class UserInterface {
         System.out.println("Thank you for shopping with us!");
         System.exit(0);
     }
-    public void addPizza() {}
+    public void addPizza() {
+        List<Topping> toppings = new ArrayList<>();
+        String crust = "";
+        int size = chooseSize();
+        boolean stuffedCrust = chooseStuffedCrust();
+        Pizza pizza = new Pizza(toppings, crust, stuffedCrust, size);
+        List<Meat> meats = chooseMeats();
+        List<Cheese> cheeses = chooseCheeses();
+        List<RegularTopping> regularToppings = chooseRegularToppings();
+        List<Sauce> sauces = chooseSauces();
+        toppings = Stream.of(meats, cheeses, regularToppings, sauces).flatMap(List:: stream).map(topping -> (Topping) topping).toList();
+        for (Topping topping : toppings) {
+            pizza.addTopping(topping);
+        }
+        pizza.setStuffedCrust(chooseStuffedCrust());
+
+
+    }
     public void addDrink() {
         String flavor = chooseFlavor();
         int size = chooseSize();
@@ -152,7 +169,7 @@ public class UserInterface {
         }
     }
 
-    public ArrayList<RegularTopping> chooseRegularToppings() {// is there a way to make hashmap or list then using the numbers, iterate to move corresponding topping to selected choice
+    public List<RegularTopping> chooseRegularToppings() {// is there a way to make hashmap or list then using the numbers, iterate to move corresponding topping to selected choice
         HashMap<Integer, String> options = new HashMap<>();
         options.put(1, "Onions");
         options.put(2, "Mushrooms");
@@ -177,7 +194,7 @@ public class UserInterface {
         }
         return toppings;
     }
-    public ArrayList<Sauce> chooseSauces() {// is there a way to make hashmap or list then using the numbers, iterate to move corresponding topping to selected choice
+    public List<Sauce> chooseSauces() {// is there a way to make hashmap or list then using the numbers, iterate to move corresponding topping to selected choice
         HashMap<Integer, String> options = new HashMap<>();
         options.put(1, "Marinara");
         options.put(2, "Alfredo");
