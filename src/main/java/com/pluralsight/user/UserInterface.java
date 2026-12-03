@@ -56,6 +56,7 @@ public class UserInterface {
     public void addDrink() {
         String flavor = chooseFlavor();
         int size = chooseSize();
+        System.out.println("Drink added!");
         Drink drink = new Drink(flavor, size);
         order.addProduct(drink);
     }
@@ -98,6 +99,7 @@ public class UserInterface {
             for (Map.Entry<Integer, String> entry : options.entrySet()) {
                 sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
             }
+        System.out.println(sb);
             String userChoice = scanner.nextLine().trim();
             List<Integer> choices = List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
             ArrayList<Meat> meats = new ArrayList<>();
@@ -120,6 +122,7 @@ public class UserInterface {
         for (Map.Entry<Integer, String> entry : options.entrySet()) {
             sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
         }
+        System.out.println(sb);
         String userChoice = scanner.nextLine().trim();
         List<Integer> choices = List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
         ArrayList<Cheese> cheeses = new ArrayList<>();
@@ -247,6 +250,7 @@ public class UserInterface {
                 case 2 -> flavor = "Lemonade";
                 case 3 -> flavor = "Iced Tea";
                 case 4 -> flavor = "Water";
+                case 5 -> flavor = "Diet Dr. Kelp";
                 default -> {
                     System.out.println("Please select a drink from the list");
                     continue;
