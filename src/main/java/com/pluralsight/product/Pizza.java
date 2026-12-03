@@ -1,6 +1,7 @@
 package com.pluralsight.product;
 
 import com.pluralsight.topping.Meat;
+import com.pluralsight.topping.PremiumTopping;
 import com.pluralsight.topping.Topping;
 
 import java.math.BigDecimal;
@@ -32,13 +33,18 @@ public class Pizza implements Product {
     public BigDecimal getPrice(int size) {
         BigDecimal price = null;
         switch (size) {
-            case 8 -> price = new BigDecimal("8.50");
-            case 12 -> price = new BigDecimal("12.00");
-            case 16 -> price = new BigDecimal("16.50");
+            case 1 -> price = new BigDecimal("8.50");
+            case 2 -> price = new BigDecimal("12.00");
+            case 3 -> price = new BigDecimal("16.50");
             default -> System.out.println("Pricing error");
         }
-        BigDecimal toppingsPrice = toppings.stream().map(Topping::getPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
-        price = price.add(toppingsPrice);
+        BigDecimal toppingsPrice; // = toppings.stream().map(Topping::getPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
+   /*     for (Topping topping : toppings) {
+            if (topping instanceof PremiumTopping) {
+                toppingsPrice = toppingsPrice.add(topping.getPrice)
+            }
+        }*/
+        //price = price.add(toppingsPrice);
         return price;
     }
 

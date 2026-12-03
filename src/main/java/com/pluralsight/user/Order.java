@@ -11,6 +11,8 @@ import java.util.List;
 public class Order {
     private List<Product> products = new ArrayList<>();
 
+
+
     public void addProduct (Product product) {
         products.add(product);
     }
@@ -37,6 +39,13 @@ public class Order {
             System.out.println("Your order is empty");
             return true;
         }else return false;
+    }
+
+    @Override
+    public String toString() {
+        return "Order:" +
+                "products: " + products + "Total :$ " +
+                getTotalCost();
     }
 
     public void saveReceipt () {}

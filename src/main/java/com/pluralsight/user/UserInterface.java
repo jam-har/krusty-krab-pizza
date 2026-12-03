@@ -9,7 +9,7 @@ import java.util.stream.Stream;
 import static java.util.Locale.filter;
 
 public class UserInterface {
-    private Order order = newOrder();
+    private Order order = new Order();
     private Scanner scanner = new Scanner(System.in);
 
     public void homeScreen() {
@@ -32,7 +32,26 @@ public class UserInterface {
 
 
     public Order newOrder() {
-        return null;
+        while (true){
+            System.out.println("Start a new order\n" +
+                "1. Add Pizza\n" +
+                "2. Add drink\n" +
+                "3. Add Garlic Knots\n" +
+                "4. Checkout\n" +
+                "0. Cancel Order\n");
+        int userChoice = scanner.nextInt();
+        scanner.nextLine();
+        switch (userChoice){
+            case 1 -> addPizza();
+            case 2 -> addDrink();
+            case 3 -> addGarlicKnots();
+            case 4 -> {
+                checkout();
+                return order;
+            }
+            case 5 -> cancel();
+        }
+    }
     }
     public void exit() {
         System.out.println("Thank you for shopping with us!");
@@ -42,7 +61,7 @@ public class UserInterface {
         List<Topping> toppings = new ArrayList<>();
         String crust = "";
         int size = chooseSize();
-        boolean stuffedCrust = chooseStuffedCrust();
+        boolean stuffedCrust = false;
         Pizza pizza = new Pizza(toppings, crust, stuffedCrust, size);
         List<Meat> meats = chooseMeats();
         List<Cheese> cheeses = chooseCheeses();
@@ -51,6 +70,7 @@ public class UserInterface {
         toppings = Stream.of(meats, cheeses, regularToppings, sauces).flatMap(List:: stream).map(topping -> (Topping) topping).toList();
         toppings.forEach(pizza::addTopping);//see if i can add above
         pizza.setStuffedCrust(chooseStuffedCrust());
+        return;
 
 
     }
@@ -66,8 +86,13 @@ public class UserInterface {
         GarlicKnots garlicKnots = new GarlicKnots();
         order.addProduct(garlicKnots);
     }
-    public void checkout() {}
-    public void cancel() {}
+    public void checkout() {
+        System.out.println(order);
+    }
+    public void cancel() {
+        System.out.println("Order cleared");
+        homeScreen();
+    }
     public String chooseCrust() {
         String crust = "";
         while(true) {
@@ -102,7 +127,7 @@ public class UserInterface {
             }
         System.out.println(sb);
             String userChoice = scanner.nextLine().trim();
-            List<Integer> choices = List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
+            List<Integer> choices = Arrays.stream(userChoice.split(" ")).map(String::trim).map(Integer::parseInt).toList();//List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
             ArrayList<Meat> meats = new ArrayList<>();
             for (Integer choice : choices) {
                 if (options.containsKey(choice)) {
@@ -125,7 +150,7 @@ public class UserInterface {
         }
         System.out.println(sb);
         String userChoice = scanner.nextLine().trim();
-        List<Integer> choices = List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
+        List<Integer> choices = Arrays.stream(userChoice.split(" ")).map(String::trim).map(Integer::parseInt).toList();//List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
         ArrayList<Cheese> cheeses = new ArrayList<>();
         for (Integer choice : choices) {
             if (options.containsKey(choice)) {
@@ -188,8 +213,9 @@ public class UserInterface {
         for (Map.Entry<Integer, String> entry: options.entrySet()) {
             sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
         }
+        System.out.println(sb);
         String userChoice = scanner.nextLine().trim();
-        List<Integer> choices = List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
+        List<Integer> choices = Arrays.stream(userChoice.split(" ")).map(String::trim).map(Integer::parseInt).toList();//List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
         ArrayList<RegularTopping> toppings = new ArrayList<>();
         for (Integer choice : choices) {
             if (options.containsKey(choice)) {
@@ -210,8 +236,9 @@ public class UserInterface {
         for (Map.Entry<Integer, String> entry: options.entrySet()) {
             sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
         }
+        System.out.println(sb);
         String userChoice = scanner.nextLine().trim();
-        List<Integer> choices = List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
+        List<Integer> choices = Arrays.stream(userChoice.split(" ")).map(String::trim).map(Integer::parseInt).toList();//List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
         ArrayList<Sauce> sauces = new ArrayList<>();
         for (Integer choice : choices) {
             if (options.containsKey(choice)) {
@@ -227,9 +254,9 @@ public class UserInterface {
             System.out.println("Choose your size: enter s for small(8\"), M for Medium(12\"), or L for Large(16\")");
             String userChoice = scanner.nextLine().trim();
             switch(userChoice.toLowerCase()) {
-                case "s" -> size = 8;
-                case "m" -> size = 12;
-                case "l" -> size = 16;
+                case "s" -> size = 1;
+                case "m" -> size = 2;
+                case "l" -> size = 3;
                 default -> {
                     System.out.println("Please enter a valid size");
                     continue;

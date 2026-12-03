@@ -9,7 +9,7 @@ public class Main {
         System.out.println(userInterface.chooseStuffedCrust());
     }*/
 public static void main(String[] args) {
-    HashMap<Integer, String> options = new HashMap<>();
+/*    HashMap<Integer, String> options = new HashMap<>();
     options.put(1, "Onions");
     options.put(2, "Mushrooms");
     options.put(3, "Bell Peppers");
@@ -26,6 +26,8 @@ public static void main(String[] args) {
         sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
     }
     System.out.println(sb);
+}*/
+    UserInterface userInterface = new UserInterface();
+    userInterface.homeScreen();
 }
-
 }

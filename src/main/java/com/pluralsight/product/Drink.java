@@ -13,7 +13,7 @@ public class Drink implements Product {
 
     @Override
     public BigDecimal getPrice(int size) {
-        BigDecimal price = null;
+        BigDecimal price = BigDecimal.ZERO;
         switch(size) {
             case 1 -> price = new BigDecimal("2.00");
             case 2 -> price = new BigDecimal( "2.50");
