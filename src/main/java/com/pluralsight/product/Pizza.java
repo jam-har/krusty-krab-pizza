@@ -37,7 +37,8 @@ public class Pizza implements Product {
             case 16 -> price = new BigDecimal("16.50");
             default -> System.out.println("Pricing error");
         }
-
+        BigDecimal toppingsPrice = toppings.stream().map(Topping::getPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
+        price = price.add(toppingsPrice);
         return price;
     }
 

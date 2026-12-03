@@ -22,7 +22,10 @@ public class UserInterface {
             switch (userChoice) {
                 case 1 -> newOrder();
                 case 0 -> exit();
-                default -> System.out.println("Sorry that is not a valid entry. Please try again.");
+                default -> {
+                    System.out.println("Sorry that is not a valid entry. Please try again.");
+                    continue;
+                }
             }
         }
     }
@@ -46,9 +49,7 @@ public class UserInterface {
         List<RegularTopping> regularToppings = chooseRegularToppings();
         List<Sauce> sauces = chooseSauces();
         toppings = Stream.of(meats, cheeses, regularToppings, sauces).flatMap(List:: stream).map(topping -> (Topping) topping).toList();
-        for (Topping topping : toppings) {
-            pizza.addTopping(topping);
-        }
+        toppings.forEach(pizza::addTopping);//see if i can add above
         pizza.setStuffedCrust(chooseStuffedCrust());
 
 
