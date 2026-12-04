@@ -19,7 +19,7 @@ public class UserInterface {
     private Scanner scanner = new Scanner(System.in);
 
     public void homeScreen() {
- BufferedImage original = null;
+        BufferedImage original = null;
         try {
             original = ImageIO.read(new File("kkp1.jpg"));
         } catch (IOException e) {
@@ -94,7 +94,7 @@ public class UserInterface {
 
     public void addPizza() {
         List<Topping> toppings = new ArrayList<>();
-        String crust = "";
+        String crust = chooseCrust();
         System.out.println("Sizes: Small(8\") Medium(12\") Large(16\") ");
         int size = chooseSize();
         boolean stuffedCrust = false;
@@ -148,13 +148,23 @@ public class UserInterface {
     }
 
     public void checkout() {
-        while(true) {
-            if (!order.isEmpty()) {
-                System.out.println(order.getDescription());
-                order.saveReceipt();
-                order.clearOrder();
-                return;
-            } else continue;
+        while (true) {
+            System.out.println(order.getDescription());
+            System.out.println(" Press 1 to confirm or 0 to cancel");
+            String userChoice = scanner.nextLine().trim();
+            if (userChoice.equalsIgnoreCase("1")) {
+                if (!order.isEmpty()) {
+                    System.out.println(order.getDescription());
+                    order.saveReceipt();
+                    order.clearOrder();
+                    return;
+                } else continue;
+            } else if (userChoice.equalsIgnoreCase("0")) {
+                cancel();
+            } else {
+                System.out.println("Enter a valid option");
+                continue;
+            }
         }
     }
 

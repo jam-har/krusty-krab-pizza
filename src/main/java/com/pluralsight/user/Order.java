@@ -8,6 +8,7 @@ import com.pluralsight.topping.Topping;
 
 import java.io.*;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.*;
 
 public class Order {
@@ -54,8 +55,10 @@ public class Order {
 
     public void saveReceipt() {
         try {
+            LocalDateTime now = LocalDateTime.now();
             BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter("Receipt.txt"));
             bufferedWriter.write("Your order details and confirmation \n");
+            bufferedWriter.write("Time" + now);
             bufferedWriter.write(getDescription());
             bufferedWriter.write("Thank you spending money with us!");
         } catch (IOException e) {
