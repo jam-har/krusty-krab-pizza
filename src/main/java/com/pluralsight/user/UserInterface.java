@@ -16,7 +16,7 @@ public class UserInterface {
         System.out.println("Big News! Kru$ty Krab Pizza is now available for online ordering (pickup only, delivery is still a work in progress)");
         System.out.println("Navigate our platform and spend your money by choosing an option below (numbers only)");
         while (true) {
-            System.out.println("1. New Order \n 0.Exit (enter 0 at any time while navigating to leave");
+            System.out.println("1. New Order \n0. Exit");
             int userChoice = scanner.nextInt();
             scanner.nextLine();
             switch (userChoice) {
@@ -91,6 +91,7 @@ public class UserInterface {
         System.out.println(order.getDescription());
     }
     public void cancel() {
+        order.clearOrder();
         System.out.println("Order cleared");
         homeScreen();
     }
@@ -115,28 +116,34 @@ public class UserInterface {
         }
     }
     public List<Meat> chooseMeats() {
+        while(true) {
             HashMap<Integer, String> options = new HashMap<>();
-            options.put(1, "Pepperoni");
-            options.put(2, "Sausage");
-            options.put(3, "Ham");
-            options.put(4, "Bacon");
-            options.put(5, "Chicken");
-            options.put(6, "Meatball");
-            StringBuilder sb = new StringBuilder("Choose as many meat options as you'd like from the list below. Use the corresponding numbers with spaces in between\n");
-            for (Map.Entry<Integer, String> entry : options.entrySet()) {
-                sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
-            }
+        options.put(1, "Pepperoni");
+        options.put(2, "Sausage");
+        options.put(3, "Ham");
+        options.put(4, "Bacon");
+        options.put(5, "Chicken");
+        options.put(6, "Meatball");
+        StringBuilder sb = new StringBuilder("Choose as many meat options as you'd like from the list below. Use the corresponding numbers with spaces in between\n");
+        for (Map.Entry<Integer, String> entry : options.entrySet()) {
+            sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
+        }
         System.out.println(sb);
-            String userChoice = scanner.nextLine().trim();
-            List<Integer> choices = Arrays.stream(userChoice.split(" ")).map(String::trim).map(Integer::parseInt).toList();//List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
-            ArrayList<Meat> meats = new ArrayList<>();
-            for (Integer choice : choices) {
-                if (options.containsKey(choice)) {
-                    boolean isExtra = chooseExtra();
-                    meats.add(new Meat(options.get(choice), isExtra));
-                }
+        String userChoice = scanner.nextLine().trim();
+        List<Integer> choices = Arrays.stream(userChoice.split(" ")).map(String::trim).map(Integer::parseInt).toList();//List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
+        ArrayList<Meat> meats = new ArrayList<>();
+        for (Integer choice : choices) {
+            if (options.containsKey(choice)) {
+                System.out.println(options.get(choice) + ": ");
+                boolean isExtra = chooseExtra();
+                meats.add(new Meat(options.get(choice), isExtra));
+            } else {
+                System.out.println("Please enter a valid choice or enter to skip");
+                break;
             }
-            return meats;
+        }
+        return meats;
+    }
     }
     public List<Cheese> chooseCheeses() {
         HashMap<Integer, String> options = new HashMap<>();
@@ -155,8 +162,12 @@ public class UserInterface {
         ArrayList<Cheese> cheeses = new ArrayList<>();
         for (Integer choice : choices) {
             if (options.containsKey(choice)) {
+                System.out.println(options.get(choice) + ": ");
                 boolean isExtra = chooseExtra();
                 cheeses.add(new Cheese(options.get(choice), isExtra));
+            }else {
+                System.out.println("Please enter a valid choice or enter to skip");
+                break;
             }
         }
         return cheeses;
@@ -183,7 +194,7 @@ public class UserInterface {
 
     public boolean chooseExtra() {
         boolean isExtra = false;
-        System.out.println("Extra?");
+        System.out.println("Would you like extra?");
         while(true){
             System.out.println("Select Y for yes or N for no");
             String userChoice = scanner.nextLine().trim();
@@ -200,33 +211,38 @@ public class UserInterface {
     }
 
     public List<RegularTopping> chooseRegularToppings() {// is there a way to make hashmap or list then using the numbers, iterate to move corresponding topping to selected choice
-        HashMap<Integer, String> options = new HashMap<>();
-        options.put(1, "Onions");
-        options.put(2, "Mushrooms");
-        options.put(3, "Bell Peppers");
-        options.put(4, "Olives");
-        options.put(5, "Tomatoes");
-        options.put(6, "Spinach");
-        options.put(7, "Basil");
-        options.put(8, "Pineapple");
-        options.put(9, "[Imitation] Anchovies");
-        StringBuilder sb = new StringBuilder("Choose as many toppings as you'd like from the list below. Use the corresponding numbers with spaces in between\n");
-        for (Map.Entry<Integer, String> entry: options.entrySet()) {
-            sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
-        }
-        System.out.println(sb);
-        String userChoice = scanner.nextLine().trim();
-        List<Integer> choices = Arrays.stream(userChoice.split(" ")).map(String::trim).map(Integer::parseInt).toList();//List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
-        ArrayList<RegularTopping> toppings = new ArrayList<>();
-        for (Integer choice : choices) {
-            if (options.containsKey(choice)) {
-                toppings.add(new RegularTopping(options.get(choice)));
+        while(true) {
+            HashMap<Integer, String> options = new HashMap<>();
+            options.put(1, "Onions");
+            options.put(2, "Mushrooms");
+            options.put(3, "Bell Peppers");
+            options.put(4, "Olives");
+            options.put(5, "Tomatoes");
+            options.put(6, "Spinach");
+            options.put(7, "Basil");
+            options.put(8, "Pineapple");
+            options.put(9, "[Imitation] Anchovies");
+            StringBuilder sb = new StringBuilder("Choose as many toppings as you'd like from the list below. Use the corresponding numbers with spaces in between\n");
+            for (Map.Entry<Integer, String> entry : options.entrySet()) {
+                sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
             }
+            System.out.println(sb);
+            String userChoice = scanner.nextLine().trim();
+            List<Integer> choices = Arrays.stream(userChoice.split(" ")).map(String::trim).map(Integer::parseInt).toList();//List.of(Integer.parseInt(Arrays.toString(userChoice.split(" "))));
+            ArrayList<RegularTopping> toppings = new ArrayList<>();
+            for (Integer choice : choices) {
+                if (options.containsKey(choice)) {
+                    toppings.add(new RegularTopping(options.get(choice)));
+                }else {
+                    System.out.println("Please enter a valid choice or enter to skip");
+                    break;
+                }
+            }
+            return toppings;
         }
-        return toppings;
     }
     public List<Sauce> chooseSauces() {// is there a way to make hashmap or list then using the numbers, iterate to move corresponding topping to selected choice
-        HashMap<Integer, String> options = new HashMap<>();
+        while(true) {HashMap<Integer, String> options = new HashMap<>();
         options.put(1, "Marinara");
         options.put(2, "Alfredo");
         options.put(3, "Pesto");
@@ -234,7 +250,7 @@ public class UserInterface {
         options.put(5, "Buffalo");
         options.put(6, "Olive Oil");
         StringBuilder sb = new StringBuilder("Choose as many sauces as you'd like from the list below. Use the corresponding numbers with space in between\n");
-        for (Map.Entry<Integer, String> entry: options.entrySet()) {
+        for (Map.Entry<Integer, String> entry : options.entrySet()) {
             sb.append(String.format("%d %s%n", entry.getKey(), entry.getValue()));
         }
         System.out.println(sb);
@@ -244,9 +260,13 @@ public class UserInterface {
         for (Integer choice : choices) {
             if (options.containsKey(choice)) {
                 sauces.add(new Sauce(options.get(choice)));
+            } else {
+                System.out.println("Please enter a valid choice or enter to skip");
+                break;
             }
         }
         return sauces;
+    }
     }
 
     public int chooseSize() {
