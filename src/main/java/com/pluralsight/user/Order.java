@@ -42,7 +42,7 @@ public class Order {
     public String getDescription() {
         StringBuilder sb = new StringBuilder("Order:\n");
             for (Product product : products) {
-                sb.append(product.getDescription());
+                sb.append(product.getDescription()).append("\n");
             }
     sb.append("\n Total: " + getTotalCost());
         return sb.toString();}

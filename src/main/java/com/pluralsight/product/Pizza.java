@@ -71,6 +71,17 @@ public class Pizza implements Product {
 
     @Override
     public String getDescription() {
-        return size + " Pizza: " + crust + "Stuffed crust: " + stuffedCrust + toppings + " $" + getPrice();
+        String yesOrNo;
+        if (stuffedCrust) {
+            yesOrNo = "yes";
+        } else {
+            yesOrNo = "no";
+        }
+        StringBuilder sb = new StringBuilder(size + " Pizza: " + crust + "Stuffed crust: " + yesOrNo);
+        for (Topping topping : toppings) {
+            sb.append(topping.getDescription());
+        }
+        sb.append("$ ").append(getPrice());
+        return  sb.toString();
     }
 }

@@ -88,7 +88,7 @@ public class UserInterface {
         order.addProduct(garlicKnots);
     }
     public void checkout() {
-        System.out.println(order);
+        System.out.println(order.getDescription());
     }
     public void cancel() {
         System.out.println("Order cleared");

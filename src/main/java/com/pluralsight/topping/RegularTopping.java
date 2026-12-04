@@ -12,6 +12,6 @@ public class RegularTopping extends Topping {
     public BigDecimal getPrice(int size) {
         return BigDecimal.ZERO;
     }
-
-
 }
+
+
