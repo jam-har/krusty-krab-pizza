@@ -38,12 +38,14 @@ public class Order {
         }else return false;
     }
 
-    @Override
-    public String toString() {
-        return "Order:" +
-                "products: " + products + "Total :$ " +
-                getTotalCost();
-    }
+
+    public String getDescription() {
+        StringBuilder sb = new StringBuilder("Order:\n");
+            for (Product product : products) {
+                sb.append(product.getDescription());
+            }
+    sb.append("\n Total: " + getTotalCost());
+        return sb.toString();}
 
     public void saveReceipt () {}
 }
