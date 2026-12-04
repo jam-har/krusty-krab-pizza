@@ -5,12 +5,12 @@ import java.math.BigDecimal;
 public class GarlicKnots implements Product {
 
     @Override
-    public BigDecimal getPrice(int size) {
+    public BigDecimal getPrice() {
         BigDecimal price = new BigDecimal("1.50");
         return price;
     }
 
     public String getDescription() {
-        return "Garlic Knots: $" + getPrice(0);
+        return "Garlic Knots: $" + getPrice();
     }
 }

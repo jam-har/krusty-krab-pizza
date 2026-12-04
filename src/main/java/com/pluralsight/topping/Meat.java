@@ -8,27 +8,23 @@ public class Meat extends PremiumTopping {
     }
 
     @Override
-    public BigDecimal getPrice(int size, boolean isExtra) {
+    public BigDecimal getPrice(int size) {
         BigDecimal price = null;
         switch (size) {
-            case 8 -> price = new BigDecimal("0.75");
-            case 12 -> price = new BigDecimal("1.50");
-            case 16 -> price = new BigDecimal("2.25");
+            case 1 -> price = new BigDecimal("0.75");
+            case 2 -> price = new BigDecimal("1.50");
+            case 3 -> price = new BigDecimal("2.25");
             default -> System.out.println("Pricing error");
         }
-        if(isExtra) {
+        if(isExtra()) {
             switch (size) {
-                case 8 -> price = price.add(new BigDecimal("0.30"));
-                case 12 -> price = price.add(new BigDecimal("0.60"));
-                case 16 -> price = price.add(new BigDecimal("0.90"));
+                case 1 -> price = price.add(new BigDecimal("0.50"));
+                case 2 -> price = price.add(new BigDecimal("1.00"));
+                case 3 -> price = price.add(new BigDecimal("1.50"));
                 default -> System.out.println("Pricing error");
             }
         }
         return price;
     }
 
-    @Override
-    public BigDecimal getPrice() {
-        return null;
-    }
 }

@@ -17,19 +17,16 @@ public class Order {
         products.add(product);
     }
     public BigDecimal getTotalCost () {
-        BigDecimal totalCost = BigDecimal.ZERO;
-        int size = 0;
+/*        BigDecimal totalCost = BigDecimal.ZERO;
         for (Product product : products) {
-            totalCost = totalCost.add(product.getPrice(size));
+            totalCost = totalCost.add(product.getPrice());
         }
-/*
         products.stream().filter(product -> product) instanceof Pizza ? ((Pizza) products.stream().filter(product -> product)) : null;
         for (Product product : products) {
             totalCost = totalCost.add(product.getPrice())
         }
-        int size =
-        BigDecimal totalCost = products.stream().map(Product::getPrice(size)).reduce(BigDecimal.ZERO, BigDecimal::add);
-*/
+        int size =*/
+        BigDecimal totalCost = products.stream().map(Product::getPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
 
         return totalCost;
     }

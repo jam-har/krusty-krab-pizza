@@ -10,6 +10,10 @@ public abstract class PremiumTopping extends Topping {
         this.isExtra = isExtra;
     }
 
+    public boolean isExtra() {
+        return isExtra;
+    }
+
     public BigDecimal getPrice(int size, boolean isExtra) {
         return getPrice(size, isExtra);
     }

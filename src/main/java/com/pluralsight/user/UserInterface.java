@@ -60,6 +60,7 @@ public class UserInterface {
     public void addPizza() {
         List<Topping> toppings = new ArrayList<>();
         String crust = "";
+        System.out.println("Sizes: Small(8\") Medium(12\") Large(16\") ");
         int size = chooseSize();
         boolean stuffedCrust = false;
         Pizza pizza = new Pizza(toppings, crust, stuffedCrust, size);
@@ -70,7 +71,7 @@ public class UserInterface {
         toppings = Stream.of(meats, cheeses, regularToppings, sauces).flatMap(List:: stream).map(topping -> (Topping) topping).toList();
         toppings.forEach(pizza::addTopping);//see if i can add above
         pizza.setStuffedCrust(chooseStuffedCrust());
-        return;
+        order.addProduct(pizza);
 
 
     }
@@ -251,7 +252,7 @@ public class UserInterface {
     public int chooseSize() {
         int size = 0;
         while(true) {
-            System.out.println("Choose your size: enter s for small(8\"), M for Medium(12\"), or L for Large(16\")");
+            System.out.println("Choose your size: enter S for Small, M for Medium, or L for Large");
             String userChoice = scanner.nextLine().trim();
             switch(userChoice.toLowerCase()) {
                 case "s" -> size = 1;

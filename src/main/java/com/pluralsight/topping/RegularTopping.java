@@ -9,7 +9,7 @@ public class RegularTopping extends Topping {
     }
 
     @Override
-    public BigDecimal getPrice() {
+    public BigDecimal getPrice(int size) {
         return BigDecimal.ZERO;
     }
 

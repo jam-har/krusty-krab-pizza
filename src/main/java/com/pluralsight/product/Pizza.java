@@ -29,7 +29,8 @@ public class Pizza implements Product {
         this.stuffedCrust = stuffedCrust;
     }
 
-    @Override
+
+/*
     public BigDecimal getPrice(int size) {
         BigDecimal price = null;
         switch (size) {
@@ -38,19 +39,38 @@ public class Pizza implements Product {
             case 3 -> price = new BigDecimal("16.50");
             default -> System.out.println("Pricing error");
         }
-        BigDecimal toppingsPrice; // = toppings.stream().map(Topping::getPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
-   /*     for (Topping topping : toppings) {
+        BigDecimal toppingsPrice = toppings.stream().map(Topping::getPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
+   */
+/*     for (Topping topping : toppings) {
             if (topping instanceof PremiumTopping) {
                 toppingsPrice = toppingsPrice.add(topping.getPrice)
             }
-        }*/
+        }*//*
+
         //price = price.add(toppingsPrice);
+        return price;
+    }
+*/
+
+    @Override
+    public BigDecimal getPrice() {
+        BigDecimal price = BigDecimal.ZERO;
+        switch (size) {
+            case 1 -> price = new BigDecimal("8.50");
+            case 2 -> price = new BigDecimal("12.00");
+            case 3 -> price = new BigDecimal("16.50");
+            default -> System.out.println("Pricing error");
+        }
+        BigDecimal toppingsPrice = toppings.stream()
+                .map(topping -> topping.getPrice(size))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        price = toppingsPrice.add(price);
         return price;
     }
 
 
     @Override
     public String getDescription() {
-        return size + " Pizza: " + crust + "Stuffed crust: " + stuffedCrust + toppings + " $" + getPrice(size);
+        return size + " Pizza: " + crust + "Stuffed crust: " + stuffedCrust + toppings + " $" + getPrice();
     }
 }
