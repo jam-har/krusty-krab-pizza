@@ -20,6 +20,12 @@
             <version>RELEASE</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>io.github.seujorgenochurras</groupId>
+            <artifactId>image-to-ascii</artifactId>
+            <version>0.0.5</version>
+        </dependency>
+
     </dependencies>
 
 </project>

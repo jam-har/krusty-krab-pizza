@@ -1,44 +1,41 @@
 package com.pluralsight.user;
 
+import com.pluralsight.product.Drink;
+import com.pluralsight.product.GarlicKnots;
 import com.pluralsight.product.Pizza;
 import com.pluralsight.product.Product;
 import com.pluralsight.topping.Topping;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class Order {
     private List<Product> products = new ArrayList<>();
 
 
-
-    public void addProduct (Product product) {
+    public void addProduct(Product product) {
         products.add(product);
     }
-    public BigDecimal getTotalCost () {
-/*        BigDecimal totalCost = BigDecimal.ZERO;
-        for (Product product : products) {
-            totalCost = totalCost.add(product.getPrice());
-        }
-        products.stream().filter(product -> product) instanceof Pizza ? ((Pizza) products.stream().filter(product -> product)) : null;
-        for (Product product : products) {
-            totalCost = totalCost.add(product.getPrice())
-        }
-        int size =*/
+
+    public BigDecimal getTotalCost() {
+
         BigDecimal totalCost = products.stream().map(Product::getPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
 
         return totalCost;
     }
 
-    public boolean isEmpty () {
+    public boolean isEmpty() {
         if (products.isEmpty()) {
-            System.out.println("Your order is empty");
+            System.out.println("Your order is empty. Please add at least one drink and order of garlic knots.");
             return true;
-        }else return false;
+        } else if (!(products instanceof Pizza) && products instanceof Drink && products instanceof GarlicKnots) {return false;
+        } else if (products instanceof Pizza) {
+            return false;
+        } else {
+            System.out.println("Your order is empty. Please add at least one drink and order of garlic knots.");
+            return false;
+        }
     }
 
     public void clearOrder() {
@@ -48,13 +45,14 @@ public class Order {
 
     public String getDescription() {
         StringBuilder sb = new StringBuilder("Order:\n");
-            for (Product product : products) {
-                sb.append(product.getDescription()).append("\n");
-            }
-    sb.append("\n Total: " + getTotalCost());
-        return sb.toString();}
+        for (Product product : products) {
+            sb.append(product.getDescription()).append("\n");
+        }
+        sb.append("\nTotal: $").append(getTotalCost()).append("Thank you for your money!");
+        return sb.toString();
+    }
 
-    public void saveReceipt () {
+    public void saveReceipt() {
         try {
             BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter("Receipt.txt"));
             bufferedWriter.write("Your order details and confirmation \n");

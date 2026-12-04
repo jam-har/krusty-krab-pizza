@@ -16,7 +16,7 @@ public class Meat extends PremiumTopping {
             case 3 -> price = new BigDecimal("2.25");
             default -> System.out.println("Pricing error");
         }
-        if(isExtra()) {
+        if (isExtra()) {
             switch (size) {
                 case 1 -> price = price.add(new BigDecimal("0.50"));
                 case 2 -> price = price.add(new BigDecimal("1.00"));

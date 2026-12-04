@@ -23,34 +23,14 @@ public class Pizza implements Product {
 
     public void addTopping(Topping topping) {
         toppings.add(topping);
-    };
+    }
+
+    ;
 
     public void setStuffedCrust(boolean stuffedCrust) {
         this.stuffedCrust = stuffedCrust;
     }
 
-
-/*
-    public BigDecimal getPrice(int size) {
-        BigDecimal price = null;
-        switch (size) {
-            case 1 -> price = new BigDecimal("8.50");
-            case 2 -> price = new BigDecimal("12.00");
-            case 3 -> price = new BigDecimal("16.50");
-            default -> System.out.println("Pricing error");
-        }
-        BigDecimal toppingsPrice = toppings.stream().map(Topping::getPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
-   */
-/*     for (Topping topping : toppings) {
-            if (topping instanceof PremiumTopping) {
-                toppingsPrice = toppingsPrice.add(topping.getPrice)
-            }
-        }*//*
-
-        //price = price.add(toppingsPrice);
-        return price;
-    }
-*/
 
     @Override
     public BigDecimal getPrice() {
@@ -77,11 +57,17 @@ public class Pizza implements Product {
         } else {
             yesOrNo = "no";
         }
-        StringBuilder sb = new StringBuilder(size + " Pizza: " + crust + "Stuffed crust: " + yesOrNo);
+        String sbSize = "";
+        switch (size){
+            case 1 -> sbSize = "Small 8\"";
+            case 2 -> sbSize = "Medium 12\"";
+            case 3 -> sbSize = "Large 16\"";
+        }
+        StringBuilder sb = new StringBuilder(sbSize + " Pizza: " + crust + "Stuffed crust: " + yesOrNo + " ");
         for (Topping topping : toppings) {
-            sb.append(topping.getDescription());
+            sb.append(topping.getDescription()).append(" ");
         }
         sb.append("$ ").append(getPrice());
-        return  sb.toString();
+        return sb.toString();
     }
 }
