@@ -196,7 +196,7 @@ public class UserInterface {
         String crust = "";
         while (true) {
             System.out.println("Select a crust by entering the corresponding number");
-            System.out.println("1. Thin \n 2. Regular \n 3. Thick \n 4. Cauliflower");
+            System.out.println("1. Thin \n2. Regular \n3. Thick \n4. Cauliflower");
             int userChoice = scanner.nextInt();
             scanner.nextLine();
             switch (userChoice) {
